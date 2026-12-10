@@ -23,6 +23,9 @@ const SKILL_DIRS = [
   "hunter-push-to-crm",
 ]
 
+// A loop ships as a skill, but it is not one of the 13 job-named skills.
+const LOOP_DIRS = ["hunter-crm-clean-up"]
+
 const PRIMARY_TOOLS = {
   "hunter-build-sequences": ["Create-Sequence"],
   "hunter-check-usage": ["Get-Account-Details", "Get-Usage"],
@@ -81,7 +84,7 @@ test("ships the 13 hunter-prefixed job-named skills covering the MCP surface", (
     .map((entry) => entry.name)
     .sort()
 
-  assert.deepEqual(dirs, [...SKILL_DIRS].sort())
+  assert.deepEqual(dirs, [...SKILL_DIRS, ...LOOP_DIRS].sort())
 
   for (const dir of SKILL_DIRS) {
     const text = readText(skillPath(dir))
@@ -95,8 +98,17 @@ test("ships the 13 hunter-prefixed job-named skills covering the MCP surface", (
   }
 })
 
+test("ships each Hunter loop as a hunter-prefixed skill", () => {
+  for (const dir of LOOP_DIRS) {
+    const text = readText(skillPath(dir))
+    assert.match(text, new RegExp(`^---\\nname: ${dir}\\ndescription: \\S.*\\nmetadata:\\n  title: \\S`))
+    assert.doesNotMatch(text, /\/hunter:/)
+    assert.doesNotMatch(text, /Cursor/)
+  }
+})
+
 test("skills match the Cursor plugin copy", { skip: !fs.existsSync(CURSOR_SKILLS) && "cursor-plugin not present" }, () => {
-  for (const dir of SKILL_DIRS) {
+  for (const dir of [...SKILL_DIRS, ...LOOP_DIRS]) {
     const cursor = fs.readFileSync(path.join(CURSOR_SKILLS, dir, "SKILL.md"), "utf8")
     assert.equal(readText(skillPath(dir)), cursor, `${dir} drifted from services/cursor-plugin; copy the change across`)
   }
@@ -104,7 +116,7 @@ test("skills match the Cursor plugin copy", { skip: !fs.existsSync(CURSOR_SKILLS
 
 test("GEMINI.md indexes every skill and states the shared rules", () => {
   const context = readText("GEMINI.md")
-  for (const dir of SKILL_DIRS) {
+  for (const dir of [...SKILL_DIRS, ...LOOP_DIRS]) {
     assert.match(context, new RegExp(`\`${dir}\``))
   }
   assert.match(context, /mcp_hunter_Email-Finder/)
@@ -125,13 +137,13 @@ test("README covers install, OAuth, the API key fallback, and every skill", () =
   assert.match(readme, /50 credits a month/)
   assert.match(readme, /0\.5 credits \(valid, invalid, or accept_all\)/)
   assert.match(readme, /gemini-cli-extension` topic/)
-  for (const dir of SKILL_DIRS) {
+  for (const dir of [...SKILL_DIRS, ...LOOP_DIRS]) {
     assert.match(readme, new RegExp(`\`${dir}\``))
   }
 })
 
 test("extension files do not embed secrets", () => {
-  const files = ["gemini-extension.json", "GEMINI.md", "README.md", ...SKILL_DIRS.map(skillPath)]
+  const files = ["gemini-extension.json", "GEMINI.md", "README.md", ...[...SKILL_DIRS, ...LOOP_DIRS].map(skillPath)]
   for (const rel of files) {
     const text = readText(rel)
     assert.doesNotMatch(text, /hunter_[A-Za-z0-9]{8,}/)

@@ -28,6 +28,14 @@ Before you call a Hunter tool, activate the skill for the job. Each skill gives 
 | `hunter-push-to-crm` | Send leads to the connected CRM |
 | `hunter-check-usage` | Show the plan and the credits that remain |
 
+## Loops
+
+A loop is a job with many steps that the user runs again each week. When the user asks for a loop, activate its skill and do its steps in order.
+
+| Skill | Loop |
+|---|---|
+| `hunter-crm-clean-up` | Verify the emails in the user's CRM, remove the invalid contacts after approval, and find new people in the same roles |
+
 ## Rules for every Hunter task
 
 - Before a paid operation on more than one item, call `Get-Usage`, give the estimated cost, and get approval once.
