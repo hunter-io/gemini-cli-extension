@@ -1,7 +1,7 @@
 {
   "name": "@hunter-io/gemini-cli-extension",
   "private": true,
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Hunter Gemini CLI extension (MCP + job-named skills)",
   "license": "MIT",
   "scripts": {
