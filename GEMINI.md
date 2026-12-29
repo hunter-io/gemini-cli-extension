@@ -35,6 +35,7 @@ A loop is a job with many steps that the user runs again each week. When the use
 | Skill | Loop |
 |---|---|
 | `hunter-crm-clean-up` | Verify the emails in the user's CRM, remove the invalid contacts after approval, and find new people in the same roles |
+| `hunter-clone-last-win` | Start from a won customer, find similar companies and the people in the role of the buyer, then get and verify their emails after approval |
 
 ## Rules for every Hunter task
 

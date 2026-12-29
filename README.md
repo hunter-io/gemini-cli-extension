@@ -2,7 +2,7 @@
 
 Find and verify professional email addresses, search contacts by domain, enrich company and person data, discover companies, organize leads and lists, run outreach sequences, and push to your CRM -- all through natural language in Gemini CLI.
 
-The extension connects to the hosted Hunter MCP server (`https://mcp.hunter.io/mcp`). It ships the same **13 job-named skills** as the Cursor plugin, and the same jobs as the Claude plugin (`/hunter:email-finder` there is `hunter-email-finder` here). The skills are copies of `services/cursor-plugin/skills/`. A test fails when the two copies differ. The extension also ships the CRM clean-up loop as the skill `hunter-crm-clean-up`.
+The extension connects to the hosted Hunter MCP server (`https://mcp.hunter.io/mcp`). It ships the same **13 job-named skills** as the Cursor plugin, and the same jobs as the Claude plugin (`/hunter:email-finder` there is `hunter-email-finder` here). The skills are copies of `services/cursor-plugin/skills/`. A test fails when the two copies differ. The extension also ships two loops as the skills `hunter-crm-clean-up` and `hunter-clone-last-win`.
 
 The public mirror is [`hunter-io/gemini-cli-extension`](https://github.com/hunter-io/gemini-cli-extension). Each merge to `master` that changes this folder syncs it to the mirror (see [Publish](#publish)).
 
@@ -29,7 +29,7 @@ To work on the extension, link a local checkout of this monorepo:
 gemini extensions link /absolute/path/to/hunter/services/gemini-cli-extension
 ```
 
-Restart Gemini CLI. Then run `gemini extensions list` and make sure that it shows the **hunter** MCP server, the 13 `hunter-*` agent skills and the `hunter-crm-clean-up` loop.
+Restart Gemini CLI. Then run `gemini extensions list` and make sure that it shows the **hunter** MCP server, the 13 `hunter-*` agent skills and the `hunter-crm-clean-up` and `hunter-clone-last-win` loops.
 
 Gemini CLI loads MCP servers only in trusted folders. If `gemini mcp list` shows **hunter** as disabled, start Gemini CLI in that folder and trust it when it asks.
 
@@ -93,6 +93,7 @@ A loop is a job with many steps that Gemini CLI can do again each week. A loop s
 | Loop | What it does | Try saying... |
 |------|-------------|---------------|
 | `hunter-crm-clean-up` | Verifies the emails in your CRM, removes the invalid contacts after you approve, and finds new people in the same roles | "Run the CRM clean-up loop" |
+| `hunter-clone-last-win` | Starts from a customer that you won, finds similar companies and the people in the role of your buyer, then gets and verifies their emails after you approve | "Clone my last win" |
 
 To read and update your CRM, the loop uses a CRM tool that you connected to Gemini CLI. If there is no such tool, the loop uses your CRM in a browser or asks you for a CSV export of your contacts.
 
